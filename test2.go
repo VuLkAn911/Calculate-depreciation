@@ -6,6 +6,8 @@ import (
 
 type Valuable interface {
 	CalculateDepreciation(years int) float64
+	getIniatialCost() float64
+	getID() string
 }
 
 type Computer struct {
@@ -30,6 +32,22 @@ func (i Vehicle) CalculateDepreciation(years int) float64 {
 	return i.InitialCost - (i.InitialCost * 0.1 * float64(years))
 }
 
+func (i Computer) getIniatialCost() float64 {
+	return i.InitialCost
+}
+
+func (i Vehicle) getIniatialCost() float64 {
+	return i.InitialCost
+}
+
+func (i Computer) getID() string {
+	return i.ID
+}
+
+func (i Vehicle) getID() string {
+	return i.ID
+}
+
 func main() {
 	assetRegistry := make(map[string]Valuable)
 
@@ -38,10 +56,9 @@ func main() {
 	assetRegistry[Scouter.ID] = Scouter
 	assetRegistry[Macbook.ID] = Macbook
 
-	for range assetRegistry {
-		depricated := assetRegistry["V001"].CalculateDepreciation(3)
-		fmt.Println("ID:V001, Начальная стоимость 15000 после 3 лет эксплуатации:", depricated)
-		fmt.Println("ID:C001, Начальная стоимость 5000 после 3 лет эксплуатации:", depricated)
+	for _, asset := range assetRegistry {
+		depricated := asset.CalculateDepreciation(3)
+		fmt.Printf("ID:%s, Начальная стоимость %f после 3 лет эксплуатации:%f", asset.getID(), asset.getIniatialCost(), depricated)
 
 	}
 
